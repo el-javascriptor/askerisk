@@ -48,7 +48,11 @@ def query_gemini(
         previous_interaction_id=interaction_id,
         stream=True,
         tools=tools,
-        generation_config={"thinking_summaries": "auto", "thinking_level": "high"},
+        generation_config={
+            "thinking_summaries": "auto",
+            "thinking_level": "minimal",
+        },
+        service_tier="priority",
     )
 
     for event in interaction:
