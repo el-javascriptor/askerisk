@@ -16,6 +16,20 @@ export function addTokenToPrevChats(bundle: DataBundle, prevChats: Chat[]): Chat
         content: []
     }
 
+    // A "done" tool bundle replaces the "running" one with the same id.
+    if (bundle.type == "tool") {
+
+        const runningIndex = lastChat.content.findIndex(
+            (existing) => existing.type == "tool" && existing.id == bundle.id
+        );
+
+        if (runningIndex != -1) {
+            newLastChat.content = lastChat.content.with(runningIndex, bundle);
+
+            return [...allChatsButLast, newLastChat];
+        }
+    }
+
     const allBundlesButLast = lastChat.content.slice(0, -1);
 
     // we need to mutate the last bundle of the last chat, as we'll be changing it

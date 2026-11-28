@@ -69,6 +69,18 @@ def query_gemini(
 
             yield object_token
 
+        elif event_results["event"] == "tool_call_started":
+            running_bundle: ToolBundle = {
+                "type": "tool",
+                "id": event_results["id"],
+                "status": "running",
+                "name": event_results["name"],
+                "arguments": "",
+                "result": "",
+            }
+
+            yield running_bundle
+
         if event.event_type == "interaction.created":
             interaction_id = event.interaction.id
 
@@ -77,6 +89,8 @@ def query_gemini(
 
         tool_bundle: ToolBundle = {
             "type": "tool",
+            "id": tool_info["tool_call_id"],
+            "status": "done",
             "name": tool_info["tool_called"] or "Unrecognized Tool",
             "arguments": tool_info["tool_arguments"],
             "result": result,

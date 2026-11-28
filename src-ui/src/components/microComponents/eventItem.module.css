@@ -7,7 +7,7 @@
     height: fit-content;
     border-radius: 10px;
     box-sizing: border-box;
-    padding: 4px;
+    padding: 4px 10px 4px 4px;
     display: flex;
     justify-content: flex-start;
     align-items: center;

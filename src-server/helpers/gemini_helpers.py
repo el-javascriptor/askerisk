@@ -18,10 +18,12 @@ def process_interaction_event(
             tool_info["tool_called"] = event.step.name
             tool_info["tool_call_id"] = event.step.id
 
-        if event.step.type == "thought":
-            print("\t\tThought began.")
-            # in the future, this will throw thought_started blocks
-            # return f"<tool>{Tool.make_display_name(event.step.name)}()</tool>"
+            # let the UI show the tool the moment the model starts calling it
+            return {
+                "event": "tool_call_started",
+                "name": event.step.name,
+                "id": event.step.id,
+            }
 
     if event.event_type == "step.stop":
         return {"event": "tool_call_ended"}
@@ -33,8 +35,5 @@ def process_interaction_event(
         elif event.delta.type == "arguments_delta":
             if event.delta.arguments:
                 tool_info["tool_arguments"] += event.delta.arguments
-
-        elif event.delta.type == "thought_signature":
-            print("\t\tThought Signature")
 
     return {"event": "skip"}

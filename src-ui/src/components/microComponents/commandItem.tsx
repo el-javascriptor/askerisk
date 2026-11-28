@@ -9,8 +9,8 @@ interface CommandItemProps {
 function CommandItem({ bundle }: CommandItemProps) {
 
     return <div className={`${styles.commandItem}`}>
-        <div className={styles.dot}></div>
-        {map_name(bundle.name)}
+        <div className={`${styles.dot} ${bundle.status == "running" ? styles.pulsing : ''}`}></div>
+        {map_name(bundle.name, bundle.status)}
     </div>
 }
 

@@ -5,6 +5,7 @@ from helpers.custom_types import ObjectTokenGenerator
 from helpers.ollama_helpers import HistoryManager, process_chunk
 import json
 import ollama
+from uuid import uuid4
 
 # takes in History, returns updated History
 def gen_response(history: History) -> ObjectTokenGenerator:
@@ -32,10 +33,26 @@ def gen_response(history: History) -> ObjectTokenGenerator:
 
         interaction_tool = Tool.ollama_tool_to_interaction(tool)
 
+        # Ollama gives no call ids, so we make one to pair running/done
+        tool_id = str(uuid4())
+
+        running_bundle: ToolBundle = {
+            "type": "tool",
+            "id": tool_id,
+            "status": "running",
+            "name": tool.function.name,
+            "arguments": "",
+            "result": ""
+        }
+
+        yield running_bundle
+
         result = Tool.run_tool(interaction_tool)
 
         tool_bundle: ToolBundle = {
             "type": "tool",
+            "id": tool_id,
+            "status": "done",
             "name": tool.function.name,
             "arguments": json.dumps(tool.function.arguments),
             "result": result

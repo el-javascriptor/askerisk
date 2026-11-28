@@ -30,8 +30,15 @@ class ToolMessage(TypedDict):
 # the front end. This is the new CJF format.
 
 # INFO: Tool microtype (tool calls, and thoughts)
+# A tool is sent twice with the same id: once as "running" when the model
+# starts calling it (arguments and result empty), and once as "done" after
+# it ran. The front end replaces the running bundle with the done one.
+ToolStatus = Literal["running", "done"]
+
 class ToolBundle(TypedDict):
     type: Literal["tool"]
+    id: str
+    status: ToolStatus
     name: str
     arguments: str
     result: str
@@ -67,13 +74,18 @@ class InteractionToken(TypedDict):
     event: Literal["token"]
     content: str
 
+class InteractionToolCallStarted(TypedDict):
+    event: Literal["tool_call_started"]
+    name: str
+    id: str
+
 class InteractionToolCallEnded(TypedDict):
     event: Literal["tool_call_ended"]
 
 class InteractionSkip(TypedDict):
     event: Literal["skip"]
 
-type InteractionProcessResult = InteractionToken | InteractionToolCallEnded | InteractionSkip
+type InteractionProcessResult = InteractionToken | InteractionToolCallStarted | InteractionToolCallEnded | InteractionSkip
 
 # an app the /open command can launch
 class AppEntry(TypedDict):

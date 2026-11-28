@@ -30,8 +30,14 @@ export interface CursorProps extends PositionType {
 
 // The following types are related to what we receive from the backend
 // during the stream. This is the new CJF (Bundle) format.
+// A tool arrives twice with the same id: "running" when the model starts
+// calling it, then "done" once it ran (see custom_types.py).
+export type ToolStatus = "running" | "done";
+
 export interface ToolBundle {
     type: "tool";
+    id: string;
+    status: ToolStatus;
     name: string;
     arguments: string;
     result: string;

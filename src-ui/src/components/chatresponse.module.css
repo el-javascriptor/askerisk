@@ -62,3 +62,11 @@
         transform: rotate(360deg);
     }
 }
+
+/* consecutive tool pills sit side by side, wrapping when they run out of room */
+.pillRow {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+}

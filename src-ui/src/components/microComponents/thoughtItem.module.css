@@ -7,7 +7,7 @@
     height: 20px;
     border-radius: 10px;
     box-sizing: border-box;
-    padding: 4px;
+    padding: 4px 10px 4px 4px;
     display: flex;
     justify-content: flex-start;
     align-items: center;
@@ -22,4 +22,14 @@
     border-radius: 7.5px;
     display: block;
     margin: 0px;
+}
+
+/* the dot pulses while the tool is running */
+.pulsing {
+    animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.88); }
 }
