@@ -22,13 +22,13 @@
         "type": "function",
         "function": {
             "name": "thought",
-            "description": "Gives you space to brainstorm next actions. This tool does not perform any actions; instead, it provides a palette for you to outline larger tasks and break down more challenging prompts. Thoughts you put into the brainstorming tool are visible to you, but not to the user. If you use the thought tool, you must answer three questions: 1. What exactly is the user's query trying to get at? 2. What specific steps will I take to find to respond to it? What could go wrong? 3. Any other thoughts you may have as it relates to the query.",
+            "description": "A private scratchpad for planning complex, multi-step tasks. It performs no action and the user never sees it. Use it ONLY when a request needs several tool calls or careful planning, such as debugging a problem, research across multiple searches, or a task with several dependent steps. Never use it for simple questions, quick facts, math, conversation, or anything you can answer or do in one step: answer those directly. When you do use it, briefly note the goal, the steps you will take, and what could go wrong.",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "thoughts": {
                         "type": "string",
-                        "description": "Your brainstorming thoughts."
+                        "description": "Your plan: the goal, the steps, and what could go wrong."
                     }
                 },
                 "required": [
