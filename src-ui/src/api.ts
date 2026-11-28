@@ -1,6 +1,22 @@
-import type { DataBundle } from "./helpers/definitions";
+import type { AppEntry, DataBundle, OpenAppResult } from "./helpers/definitions";
 
 const API_ENDPOINT = "http://localhost:5000"
+
+export async function fetchApps(): Promise<AppEntry[]> {
+    const response = await fetch(`${API_ENDPOINT}/api/apps`);
+
+    if (!response.ok) throw new Error(`Server responded ${response.status}`);
+
+    return response.json();
+}
+
+export async function openApp(name: string): Promise<OpenAppResult> {
+    const response = await fetch(`${API_ENDPOINT}/api/open-app?name=${encodeURIComponent(name)}`);
+
+    if (!response.ok) throw new Error(`Server responded ${response.status}`);
+
+    return response.json();
+}
 
 export function streamGenResponse(prompt: string, useOllama: boolean, clear: boolean, updateByBundle: (bundle: DataBundle) => void, onFinish: Function) {
 

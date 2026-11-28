@@ -75,6 +75,13 @@ class InteractionSkip(TypedDict):
 
 type InteractionProcessResult = InteractionToken | InteractionToolCallEnded | InteractionSkip
 
+# an app the /open command can launch
+class AppEntry(TypedDict):
+    name: str          # what you type: /open <name>
+    display_name: str  # the Name= from the desktop file
+    id: str            # the desktop id, e.g. org.kde.dolphin.desktop
+    path: str          # where the desktop file lives
+
 class WebResult(TypedDict):
     title: str
     url: str

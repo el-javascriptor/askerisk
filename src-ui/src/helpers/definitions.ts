@@ -50,6 +50,20 @@ export interface TokenBundle {
 
 export type DataBundle = ToolBundle | EventBundle | TokenBundle;
 
+// An app the /open command can launch (mirrors AppEntry in custom_types.py)
+export interface AppEntry {
+    name: string;          // what you type: /open <name>
+    display_name: string;
+    id: string;
+    path: string;
+}
+
+export interface OpenAppResult {
+    opened: AppEntry | null;
+    matches: AppEntry[];
+    error?: string;
+}
+
 // The following type defines the functionality that the commands can access.
 export interface CommandScope {
     setChats: React.Dispatch<React.SetStateAction<Chat[]>>,

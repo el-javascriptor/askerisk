@@ -2,6 +2,7 @@ import type { CommandScope } from "./definitions";
 import { modeCommand } from "./commands/mode";
 import { clearCommand } from "./commands/clear";
 import { mathCommand } from "./commands/math";
+import { openCommand } from "./commands/open";
 
 // The process_command function takes a command prompt, routes it to the
 // appropriate command module, and returns the new prompt.
@@ -22,6 +23,10 @@ export function process_command(command_str: string, commandScope: CommandScope)
 
         case "math":
             returnString = mathCommand(args, commandScope);
+            break;
+
+        case "open":
+            returnString = openCommand(args, commandScope);
             break;
 
         default:
