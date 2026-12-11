@@ -22,7 +22,7 @@ export function openCommand(args: string[], commandScope: CommandScope): string 
             if (result.error) {
                 showError(commandScope, `Could not open ${query}: ${result.error}`);
             } else if (result.opened) {
-                showReply(commandScope, `Opened *${result.opened.display_name}*.`);
+                showReply(commandScope, `Opened **${result.opened.display_name}**.`);
             } else if (result.matches.length == 0) {
                 showReply(commandScope, `No app matches "${query}". Type /open on its own to see every app.`);
             } else {
@@ -39,7 +39,7 @@ function formatNames(apps: AppEntry[]): string {
 }
 
 function formatMatches(apps: AppEntry[]): string {
-    return apps.map((app) => `*${app.name}*  (${app.display_name})`).join("\n");
+    return apps.map((app) => `- **${app.name}** (${app.display_name})`).join("\n");
 }
 
 // Every assistant chat ends with an event bundle; App shows the spinner

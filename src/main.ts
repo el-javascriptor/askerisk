@@ -1,4 +1,4 @@
-import { app, BrowserWindow, screen, globalShortcut } from 'electron';
+import { app, BrowserWindow, screen, globalShortcut, shell } from 'electron';
 import * as path from 'path';
 
 const WINDOW_URL = "http://localhost:5173";
@@ -29,6 +29,22 @@ async function createWindow() {
             nodeIntegration: false,
             contextIsolation: true,
         },
+    });
+
+    // Links in responses open in the default browser. Without this, a
+    // clicked link would replace the Askerisk UI inside this window.
+    win.webContents.setWindowOpenHandler(({ url }) => {
+        if (url.startsWith("http://") || url.startsWith("https://")) shell.openExternal(url);
+
+        return { action: "deny" };
+    });
+
+    win.webContents.on("will-navigate", (event, url) => {
+        if (url == win.webContents.getURL()) return;
+
+        event.preventDefault();
+
+        if (url.startsWith("http://") || url.startsWith("https://")) shell.openExternal(url);
     });
 
     win.once("ready-to-show", () => {

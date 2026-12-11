@@ -1,3 +1,198 @@
-.text {
+.plain {
     white-space: pre-wrap;
 }
+
+/* Markdown elements inside assistant replies. Spacing is tight, since the
+   chat bubbles are small. */
+.text {
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+
+    /* The bubble is a flex column with align-items: flex-start, so without
+       this the wrapper grows to its widest child (a long code line) and
+       everything inside spills out. Pinned to the bubble's width, wide
+       code blocks, tables and equations scroll sideways instead. */
+    width: 100%;
+    min-width: 0;
+}
+
+.text > :first-child { margin-top: 0; }
+.text > :last-child { margin-bottom: 0; }
+
+.text p,
+.text ul,
+.text ol,
+.text pre,
+.text table,
+.text blockquote {
+    margin: 0 0 0.7em 0;
+}
+
+.text h1, .text h2, .text h3, .text h4 {
+    margin: 0.9em 0 0.4em 0;
+    line-height: 1.25;
+}
+
+.text h1 { font-size: 1.35em; }
+.text h2 { font-size: 1.2em; }
+.text h3 { font-size: 1.08em; }
+.text h4 { font-size: 1em; }
+
+.text ul, .text ol {
+    padding-left: 1.4em;
+}
+
+.text li + li {
+    margin-top: 0.2em;
+}
+
+.text a {
+    color: rgb(130,180,255);
+}
+
+.text code {
+    font-family: monospace;
+    font-size: 0.9em;
+    background-color: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+}
+
+.text pre {
+    background-color: rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+.text pre code {
+    background: none;
+    padding: 0;
+}
+
+.text blockquote {
+    border-left: 3px solid rgba(255,255,255,0.25);
+    padding-left: 10px;
+    color: rgba(255,255,255,0.75);
+}
+
+.text table {
+    border-collapse: collapse;
+    display: block;
+    overflow-x: auto;
+}
+
+.text th, .text td {
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 4px 8px;
+    text-align: left;
+}
+
+.text hr {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    margin: 0.9em 0;
+}
+
+/* long display equations scroll sideways instead of overflowing the bubble */
+.text :global(.katex-display) {
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 0.5em 0 0.7em 0;
+}
+
+/* Barely-there scrollbars for code blocks, tables and equations:
+   no track, just a thin, faint blue thumb that brightens on hover. */
+.text ::-webkit-scrollbar {
+    height: 5px;
+    width: 5px;
+}
+
+.text ::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.text ::-webkit-scrollbar-thumb {
+    background-color: rgba(120,175,255,0.25);
+    border-radius: 3px;
+}
+
+.text ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(120,175,255,0.5);
+}
+
+.text ::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* Code blocks have 10px rounded corners. Inset the track by that much so
+   the thumb never runs into the curves. */
+.text pre::-webkit-scrollbar-track {
+    margin: 0 10px;
+}
+
+/* Syntax highlighting (rehype-highlight tags tokens with hljs-* classes).
+   A small palette built from the app's own blue and amber. */
+.text pre code {
+    color: rgb(225,228,235);
+}
+
+.text :global(.hljs-comment),
+.text :global(.hljs-quote) {
+    color: rgba(255,255,255,0.4);
+    font-style: italic;
+}
+
+.text :global(.hljs-keyword),
+.text :global(.hljs-selector-tag),
+.text :global(.hljs-meta .hljs-keyword) {
+    color: rgb(120,175,255);
+}
+
+.text :global(.hljs-string),
+.text :global(.hljs-regexp),
+.text :global(.hljs-addition) {
+    color: rgb(255,190,100);
+}
+
+.text :global(.hljs-number),
+.text :global(.hljs-literal),
+.text :global(.hljs-symbol) {
+    color: rgb(255,145,115);
+}
+
+.text :global(.hljs-title),
+.text :global(.hljs-section) {
+    color: rgb(130,215,225);
+}
+
+.text :global(.hljs-type),
+.text :global(.hljs-built_in),
+.text :global(.hljs-title.class_) {
+    color: rgb(190,165,255);
+}
+
+.text :global(.hljs-attr),
+.text :global(.hljs-attribute),
+.text :global(.hljs-property),
+.text :global(.hljs-variable),
+.text :global(.hljs-template-variable),
+.text :global(.hljs-params) {
+    color: rgb(175,205,255);
+}
+
+.text :global(.hljs-tag),
+.text :global(.hljs-name),
+.text :global(.hljs-meta),
+.text :global(.hljs-selector-class),
+.text :global(.hljs-selector-id) {
+    color: rgb(150,195,255);
+}
+
+.text :global(.hljs-deletion) {
+    color: rgb(255,120,120);
+}
+
+.text :global(.hljs-emphasis) { font-style: italic; }
+.text :global(.hljs-strong) { font-weight: bold; }

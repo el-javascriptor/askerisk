@@ -2,7 +2,7 @@ import styles from './chatresponse.module.css'
 import CommandItem from './microComponents/commandItem';
 import ThoughtItem from './microComponents/thoughtItem';
 import EventItem from './microComponents/eventItem';
-import { ProcessedMarkdown } from './microComponents/markdown';
+import { PlainText, ProcessedMarkdown } from './microComponents/markdown';
 import askeriskLogo from './assets/AskeriskSmall.svg'
 import type { DataBundle, ToolBundle } from '../helpers/definitions';
 
@@ -38,7 +38,9 @@ export function ChatItem({ bundles, role, show_loading_animation }: ChatItemProp
             }
 
             if (bundle.type == "token") {
-                return <ProcessedMarkdown key={index} text={bundle.content} />;
+                return role == "user"
+                    ? <PlainText key={index} text={bundle.content} />
+                    : <ProcessedMarkdown key={index} text={bundle.content} />;
             }
 
             return null;
