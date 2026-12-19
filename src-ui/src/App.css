@@ -4,6 +4,18 @@
     --background-color: rgb(10,10,10);
     --blur-radius: 30px;
     --chat-width: 40vw;
+    /* the faint outline shared by the bar and the bubbles: raise the alpha to make it stronger, 0 to remove it */
+    --hairline: 1px solid rgba(255,255,255,0.09);
+    /* the soft dark halo shared by the bar and the bubbles */
+    --halo: 0px 0px var(--blur-radius) var(--background-color);
+    /* old messages are fully gone this far below the top of the screen... */
+    --fade-offset: 40px;
+    /* ...and fade in over this distance below that */
+    --fade-height: 90px;
+    /* the gap between the chat area and the bar; messages scrolling down fade out across it */
+    --bar-gap: 36px;
+    /* like --fade-offset, but at the bottom: messages are fully gone this far above the bar */
+    --bar-fade-offset: 6px;
     --glow-animation: flow-glow 5s infinite;
     --no-glow: none;
     --translucent-overlay: transparent;
@@ -21,15 +33,16 @@
     justify-content: flex-start;
     align-items: center;
     flex-direction: column;
-    row-gap: 20px;
 }
 
 .chat-holder {
-    width: var(--chat-width);
+    /* wider than the bar by the halo's size on each side, so the bubbles' shadows aren't clipped */
+    width: calc(var(--chat-width) + 2 * var(--blur-radius));
     height: 40vh;
     overflow-y: auto;
     overflow-x: hidden;
-    padding-top: 20px;
+    /* the top padding is the whole fade, so scrolling all the way up brings the first bubble fully clear of it */
+    padding: calc(var(--fade-offset) + var(--fade-height)) var(--blur-radius) var(--bar-gap);
     box-sizing: border-box;
     display: flex;
     justify-content: safe flex-end;
@@ -37,6 +50,12 @@
     flex-direction: column;
     gap: 20px;
     transition: height 0.5s;
+    /* older messages fade out toward the top, and dissolve into the gap above the bar instead of being cut off */
+    mask-image: linear-gradient(to bottom,
+        transparent var(--fade-offset),
+        black calc(var(--fade-offset) + var(--fade-height)),
+        black calc(100% - var(--bar-gap)),
+        transparent calc(100% - var(--bar-fade-offset)));
 }
 
 .active-chat {

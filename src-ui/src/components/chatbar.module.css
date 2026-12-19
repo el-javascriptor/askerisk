@@ -3,7 +3,8 @@
     height: fit-content;
     border-radius: 40px;
     background-color: var(--background-color);
-    box-shadow: 0px 0px var(--blur-radius) var(--background-color);
+    box-shadow: var(--halo);
+    border: var(--hairline);
     display: flex;
     justify-content: space-between;
     align-items: center;
