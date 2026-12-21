@@ -110,14 +110,20 @@ export function CardStack({ chats, pendingChat }: CardStackProps) {
 
     return <div className={styles.stack} style={{ marginTop: `calc(var(--peek) * ${ghostCount})` }}>
 
-        {/* older cards, drawn behind the front one; clicking one brings it forward */}
+        {/* Older cards. Only the strip of each that sticks out above the card in
+            front is drawn, so nothing sits behind the translucent front card.
+            Hovering one shows a folder tab with its prompt; clicking brings it forward. */}
         {Array.from({ length: ghostCount }, (_, i) => i + 1).reverse().map((depth) =>
             <div
                 key={depth}
                 className={`${styles.ghost} ${styles[`depth${depth}`]}`}
                 onClick={() => flipBy(-depth)}
-                title="Show this earlier answer"
-            />
+            >
+                <div className={styles.ghostStrip} />
+                <div className={styles.folderTab}>
+                    <span className={styles.tabText}>{promptPreview(exchanges[current - depth])}</span>
+                </div>
+            </div>
         )}
 
         <div key={current} className={styles.card}>
@@ -139,6 +145,16 @@ export function CardStack({ chats, pendingChat }: CardStackProps) {
             </div>
         </div>
     </div>
+}
+
+// The text for an older card's folder tab: its prompt, or for a command reply,
+// the start of the reply.
+function promptPreview(exchange: IndexedChat[]): string {
+    const first = exchange[0].chat;
+    const token = first.content.find((bundle) => bundle.type == "token");
+    const text = token?.type == "token" ? token.content.trim() : "";
+
+    return text || "Command";
 }
 
 // Splits the flat chats list into exchanges: each user prompt starts a new one,

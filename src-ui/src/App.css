@@ -7,13 +7,20 @@
     /* the faint outline shared by the bar and the bubbles: raise the alpha to make it stronger, 0 to remove it */
     --hairline: 1px solid rgba(255,255,255,0.09);
     /* the soft dark halo shared by the bar and the bubbles */
-    --halo: 0px 0px var(--blur-radius) var(--background-color);
+    --halo: 0px 0px 20px rgba(0,0,0,0.5);
     /* the cards never reach higher than this below the top of the screen */
     --panel-top-margin: 40px;
     /* the gap between the cards and the bar */
     --bar-gap: 16px;
     /* how far each older card peeks out above the one in front of it */
     --peek: 11px;
+    /* How much narrower each older card is, per side, than the one in front of it.
+       Enough that its strip ends where the front card's top edge is already flat,
+       instead of hanging out past the front card's rounded corner. With 32px
+       corners and an 11px peek, that's at least 24px. */
+    --ghost-inset: 26px;
+    /* the front card: the bar's black, slightly see-through (1 = solid) */
+    --card-background: rgba(10,10,10,0.9);
     /* corner radius of the cards */
     --card-radius: 32px;
     --glow-animation: flow-glow 5s infinite;
