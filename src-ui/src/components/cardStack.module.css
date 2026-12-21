@@ -1,0 +1,107 @@
+/* The stack sits at the bottom of the chat area. Its top margin (set inline)
+   leaves room for the older cards peeking out above the front one. */
+.stack {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* the shared surface: same black, hairline and halo as the bar */
+.card,
+.ghost {
+    border-radius: var(--card-radius);
+    background-color: var(--background-color);
+    border: var(--hairline);
+    box-shadow: var(--halo);
+    box-sizing: border-box;
+}
+
+/* The front card. Grows with its answer until it fills the chat area,
+   then scrolls inside; its rounded corners clip what scrolls past them. */
+.card {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    animation: card-in 0.3s ease-out;
+}
+
+.scroll {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 22px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    /* text softens at the card's top and bottom edges as it scrolls past */
+    mask-image: linear-gradient(to bottom,
+        transparent 0,
+        black 16px,
+        black calc(100% - 16px),
+        transparent 100%);
+}
+
+/* keeps the "newer" chip from covering the first line */
+.roomForChip {
+    padding-top: 46px;
+}
+
+.scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* Older cards: the same size as the front card, nudged up and shrunk from
+   the top so only their top edges show. */
+.ghost {
+    position: absolute;
+    inset: 0;
+    transform-origin: top center;
+    cursor: pointer;
+    transition: transform 0.25s ease, filter 0.25s ease, background-color 0.25s ease;
+}
+
+/* Each card further back is a lighter gray, so the stack reads on any wallpaper. */
+.depth1 {
+    z-index: 1;
+    transform: translateY(calc(var(--peek) * -1)) scale(0.95);
+    background-color: rgb(30,30,30);
+}
+
+.depth2 {
+    z-index: 0;
+    transform: translateY(calc(var(--peek) * -2)) scale(0.9);
+    background-color: rgb(48,48,48);
+}
+
+.ghost:hover {
+    filter: brightness(1.35);
+}
+
+/* shown while an older card is in front; jumps back to the latest */
+.latestChip {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    z-index: 3;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    color: rgb(150,150,150);
+    background-color: var(--background-color);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 2px 9px;
+    cursor: pointer;
+}
+
+.latestChip:hover {
+    color: white;
+}
+
+@keyframes card-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

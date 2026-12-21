@@ -1,18 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
+/* One chat inside a card: plain text, no bubble of its own. */
 .chatResponse {
-    /* sized to the text, up to 80% of the panel */
-    width: fit-content;
-    max-width: 80%;
+    width: 100%;
     min-width: 0;
     height: fit-content;
-    border-radius: 22px;
-    background-color: var(--bubble-color);
     display: flex;
     justify-content: center;
     align-items: flex-start;
     color: white;
-    padding: 14px 20px;
     box-sizing: border-box;
     animation: appear 1s forwards;
     font-family: 'Montserrat', sans-serif;
@@ -36,15 +32,19 @@
     animation: spinningLogo 3s linear infinite;
 }
 
-/* the corner on the speaker's side is squared off, like a speech bubble's tail */
+/* your prompt: a small gray caption with a thin marker line */
 .userRole {
-    align-self: flex-end;
-    border-bottom-right-radius: 6px;
+    color: rgb(150,150,150);
+    font-size: 13px;
+    border-left: 2px solid rgba(255,255,255,0.15);
+    padding-left: 10px;
 }
 
 .assistantRole {
-    align-self: flex-start;
-    border-bottom-left-radius: 6px;
+}
+
+.noAnimation {
+    animation: none;
 }
 
 @keyframes appear {
