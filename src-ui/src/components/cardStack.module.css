@@ -1,0 +1,197 @@
+/* The stack sits at the bottom of the chat area. Its top margin (set inline)
+   leaves room for the older cards peeking out above the front one. */
+.stack {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* The front card. Slightly translucent, with the bar's hairline and halo.
+   Grows with its answer until it fills the chat area, then scrolls inside;
+   its rounded corners clip what scrolls past them. */
+.card {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: var(--card-radius);
+    background-color: var(--card-background);
+    border: var(--hairline);
+    box-shadow: var(--halo);
+    box-sizing: border-box;
+    animation: card-in 0.3s ease-out;
+}
+
+.scroll {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 22px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    /* text softens at the card's top and bottom edges as it scrolls past */
+    mask-image: linear-gradient(to bottom,
+        transparent 0,
+        black 16px,
+        black calc(100% - 16px),
+        transparent 100%);
+}
+
+/* keeps the "newer" chip from covering the first line */
+.roomForChip {
+    padding-top: 46px;
+}
+
+.scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* An older card: the strip of it that sticks out above the card in front.
+   Each one further back sits higher, a little narrower, and fainter. */
+.ghost {
+    position: absolute;
+    height: var(--peek);
+    cursor: pointer;
+}
+
+.depth1 {
+    z-index: 2;
+    top: calc(var(--peek) * -1);
+    left: var(--ghost-inset);
+    right: var(--ghost-inset);
+    --ghost-opacity: 0.55;
+    /* past the strip's rounded end, so the tab's curved feet sit on its flat top */
+    --tab-left: calc(var(--card-radius) + 16px);
+}
+
+.depth2 {
+    z-index: 1;
+    top: calc(var(--peek) * -2);
+    left: calc(var(--ghost-inset) * 2);
+    right: calc(var(--ghost-inset) * 2);
+    --ghost-opacity: 0.3;
+    --tab-left: 32%;
+}
+
+/* A full rounded card shape, clipped to its top `--peek` pixels, so the strip
+   has the same curved ends as the card in front of it. */
+.ghostStrip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--card-radius) * 2);
+    border-radius: var(--card-radius);
+    background-color: var(--background-color);
+    border: var(--hairline);
+    box-sizing: border-box;
+    clip-path: inset(0 0 calc(100% - var(--peek)) 0);
+    opacity: var(--ghost-opacity);
+    transition: opacity 0.2s ease;
+}
+
+/* hovered, the strip turns solid so it and its folder tab are one shape */
+.ghost:hover .ghostStrip {
+    opacity: 1;
+}
+
+/* On hover, a folder tab rises from the strip with the start of that prompt.
+   Tabs sit further right the further back the card is, like file dividers.
+   A tab is only a label: it never takes the mouse, so it can't cover the
+   strip of the card behind it. */
+.folderTab {
+    position: absolute;
+    /* 1px lower than the strip's top, so the tab covers the strip's hairline */
+    bottom: calc(100% - 1px);
+    left: var(--tab-left);
+    z-index: 5;
+    max-width: 45%;
+    display: flex;
+    padding: 4px 14px 4px;
+    border-radius: var(--tab-radius) var(--tab-radius) 0 0;
+    background-color: var(--background-color);
+    border: var(--hairline);
+    border-bottom: none;
+    box-sizing: border-box;
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    --tab-radius: 10px;
+    /* the hairline as it looks over the black: the 9% white mixed into it */
+    --hairline-solid: rgb(32,32,32);
+}
+
+/* The tab's feet: small concave curves at its base that flare out into the
+   strip, like a real folder tab, instead of meeting it at a right angle.
+   Each is a black square with a quarter circle cut out of its outer top
+   corner, edged with the hairline so the outline runs on unbroken. */
+.folderTab::before,
+.folderTab::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: var(--tab-radius);
+    height: var(--tab-radius);
+}
+
+.folderTab::before {
+    right: 100%;
+    background: radial-gradient(circle at 0 0,
+        transparent calc(var(--tab-radius) - 1px),
+        var(--hairline-solid) calc(var(--tab-radius) - 1px),
+        var(--hairline-solid) var(--tab-radius),
+        var(--background-color) var(--tab-radius));
+}
+
+.folderTab::after {
+    left: 100%;
+    background: radial-gradient(circle at 100% 0,
+        transparent calc(var(--tab-radius) - 1px),
+        var(--hairline-solid) calc(var(--tab-radius) - 1px),
+        var(--hairline-solid) var(--tab-radius),
+        var(--background-color) var(--tab-radius));
+}
+
+.tabText {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    color: rgb(170,170,170);
+}
+
+.ghost:hover .folderTab {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* shown while an older card is in front; jumps back to the latest */
+.latestChip {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    z-index: 4;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    color: rgb(150,150,150);
+    background-color: transparent;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 2px 9px;
+    cursor: pointer;
+}
+
+.latestChip:hover {
+    color: white;
+}
+
+@keyframes card-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

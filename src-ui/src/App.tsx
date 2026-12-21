@@ -1,7 +1,7 @@
 import { useChats } from './hooks/useChats.ts'
 import './App.css'
 import ChatBar from './components/chatbar'
-import { ChatItem } from './components/chatresponse'
+import { CardStack } from './components/cardStack'
 
 function App() {
 
@@ -14,25 +14,12 @@ function App() {
         const new_prompt = process_prompt(prompt);
 
         overwritePrompt(new_prompt);
-
-        setTimeout(() => {
-            const scroll_container = document.querySelector(".chat-holder");
-
-            if (scroll_container) {
-                scroll_container.scrollTop = scroll_container.scrollHeight;
-            }
-        }, 100);
     }
 
     return <>
         <div className='main'>
-            <div className={`chat-holder ${chats.length > 0 ? 'active-chat' : ''}`}>
-                {
-                    chats.map((chat, index) => {
-                        return <ChatItem bundles={chat.content} key={index} role={chat.role} show_loading_animation={index == chats.length - 1 && pendingChat == true} />
-                    })
-                }
-                <div className='invisibleScrollElement' />
+            <div className={`chat-area ${chats.length > 0 ? 'active-chat' : ''}`}>
+                <CardStack chats={chats} pendingChat={pendingChat} />
             </div>
             <ChatBar generateResponse={generateResponse} />
         </div>

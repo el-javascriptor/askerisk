@@ -10,16 +10,18 @@ interface ChatItemProps {
     bundles: DataBundle[];
     role: "user" | "assistant";
     show_loading_animation: boolean;
+    // blur-in on appearing; off when flipping back to an answer already seen
+    animate?: boolean;
 }
 
 // a run of tool bundles that sit next to each other, or a single other bundle
 type BundleGroup = { kind: "tools", tools: ToolBundle[] } | { kind: "single", bundle: DataBundle };
 
-export function ChatItem({ bundles, role, show_loading_animation }: ChatItemProps) {
+export function ChatItem({ bundles, role, show_loading_animation, animate = true }: ChatItemProps) {
 
     const roleCSS = role == "user" ? styles.userRole : styles.assistantRole;
 
-    return <div className={`${styles.chatResponse} ${roleCSS}`}>
+    return <div className={`${styles.chatResponse} ${roleCSS} ${animate ? '' : styles.noAnimation}`}>
         {groupBundles(bundles).map((group, index) => {
 
             if (group.kind == "tools") {

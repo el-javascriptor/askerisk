@@ -4,6 +4,25 @@
     --background-color: rgb(10,10,10);
     --blur-radius: 30px;
     --chat-width: 40vw;
+    /* the faint outline shared by the bar and the bubbles: raise the alpha to make it stronger, 0 to remove it */
+    --hairline: 1px solid rgba(255,255,255,0.09);
+    /* the soft dark halo shared by the bar and the bubbles */
+    --halo: 0px 0px 20px rgba(0,0,0,0.5);
+    /* the cards never reach higher than this below the top of the screen */
+    --panel-top-margin: 40px;
+    /* the gap between the cards and the bar */
+    --bar-gap: 16px;
+    /* how far each older card peeks out above the one in front of it */
+    --peek: 11px;
+    /* How much narrower each older card is, per side, than the one in front of it.
+       Enough that its strip ends where the front card's top edge is already flat,
+       instead of hanging out past the front card's rounded corner. With 32px
+       corners and an 11px peek, that's at least 24px. */
+    --ghost-inset: 26px;
+    /* the front card: the bar's black, slightly see-through (1 = solid) */
+    --card-background: rgba(10,10,10,0.9);
+    /* corner radius of the cards */
+    --card-radius: 32px;
     --glow-animation: flow-glow 5s infinite;
     --no-glow: none;
     --translucent-overlay: transparent;
@@ -21,38 +40,24 @@
     justify-content: flex-start;
     align-items: center;
     flex-direction: column;
-    row-gap: 20px;
 }
 
-.chat-holder {
+/* The fixed-height region above the bar. The card stack sits at its bottom
+   and grows upward with the answer until it fills the region. */
+.chat-area {
     width: var(--chat-width);
     height: 40vh;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding-top: 20px;
+    padding-top: var(--panel-top-margin);
+    margin-bottom: var(--bar-gap);
     box-sizing: border-box;
     display: flex;
-    justify-content: safe flex-end;
-    align-items: center;
     flex-direction: column;
-    gap: 20px;
+    justify-content: flex-end;
     transition: height 0.5s;
 }
 
 .active-chat {
     height: 60vh;
-}
-
-.chat-holder::-webkit-scrollbar {
-    display: none;
-}
-
-.invisibleScrollElement {
-    display: block;
-    width: 10px;
-    height: 1px;
-    opacity: 0;
-    overflow-anchor: auto;
 }
 
 @keyframes flow-glow {
