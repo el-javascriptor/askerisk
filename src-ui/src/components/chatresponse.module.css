@@ -1,17 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
 .chatResponse {
-    width: calc(var(--chat-width) * 0.8);
+    /* sized to the text, up to 80% of the panel */
+    width: fit-content;
+    max-width: 80%;
+    min-width: 0;
     height: fit-content;
-    border-radius: 32px;
-    background-color: var(--background-color);
-    border: var(--hairline);
-    box-shadow: var(--halo);
+    border-radius: 22px;
+    background-color: var(--bubble-color);
     display: flex;
     justify-content: center;
     align-items: flex-start;
     color: white;
-    padding: 30px;
+    padding: 14px 20px;
     box-sizing: border-box;
     animation: appear 1s forwards;
     font-family: 'Montserrat', sans-serif;
@@ -19,6 +20,7 @@
     opacity: 1;
     gap: 10px;
     flex-direction: column;
+    flex-shrink: 0;
 }
 
 .chatResponse p {
@@ -34,12 +36,15 @@
     animation: spinningLogo 3s linear infinite;
 }
 
+/* the corner on the speaker's side is squared off, like a speech bubble's tail */
 .userRole {
-    margin-left: calc(var(--chat-width) * 0.2);
+    align-self: flex-end;
+    border-bottom-right-radius: 6px;
 }
 
 .assistantRole {
-    margin-right: calc(var(--chat-width) * 0.2);
+    align-self: flex-start;
+    border-bottom-left-radius: 6px;
 }
 
 @keyframes appear {

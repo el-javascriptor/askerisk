@@ -8,14 +8,14 @@
     --hairline: 1px solid rgba(255,255,255,0.09);
     /* the soft dark halo shared by the bar and the bubbles */
     --halo: 0px 0px var(--blur-radius) var(--background-color);
-    /* old messages are fully gone this far below the top of the screen... */
-    --fade-offset: 40px;
-    /* ...and fade in over this distance below that */
-    --fade-height: 90px;
-    /* the gap between the chat area and the bar; messages scrolling down fade out across it */
-    --bar-gap: 36px;
-    /* like --fade-offset, but at the bottom: messages are fully gone this far above the bar */
-    --bar-fade-offset: 6px;
+    /* the panel never reaches higher than this below the top of the screen */
+    --panel-top-margin: 40px;
+    /* the gap between the panel and the bar */
+    --bar-gap: 16px;
+    /* how far messages fade out at the panel's top and bottom edges while scrolling */
+    --panel-fade: 18px;
+    /* bubble color inside the panel */
+    --bubble-color: rgb(38,38,38);
     --glow-animation: flow-glow 5s infinite;
     --no-glow: none;
     --translucent-overlay: transparent;
@@ -35,35 +35,62 @@
     flex-direction: column;
 }
 
-.chat-holder {
-    /* wider than the bar by the halo's size on each side, so the bubbles' shadows aren't clipped */
-    width: calc(var(--chat-width) + 2 * var(--blur-radius));
+/* The fixed-height region above the bar. The panel sits at its bottom and grows
+   upward with the conversation until it fills the region, then scrolls. */
+.chat-area {
+    width: var(--chat-width);
     height: 40vh;
-    overflow-y: auto;
-    overflow-x: hidden;
-    /* the top padding is the whole fade, so scrolling all the way up brings the first bubble fully clear of it */
-    padding: calc(var(--fade-offset) + var(--fade-height)) var(--blur-radius) var(--bar-gap);
+    padding-top: var(--panel-top-margin);
+    margin-bottom: var(--bar-gap);
     box-sizing: border-box;
     display: flex;
-    justify-content: safe flex-end;
-    align-items: center;
     flex-direction: column;
-    gap: 20px;
+    justify-content: flex-end;
     transition: height 0.5s;
-    /* older messages fade out toward the top, and dissolve into the gap above the bar instead of being cut off */
-    mask-image: linear-gradient(to bottom,
-        transparent var(--fade-offset),
-        black calc(var(--fade-offset) + var(--fade-height)),
-        black calc(100% - var(--bar-gap)),
-        transparent calc(100% - var(--bar-fade-offset)));
 }
 
 .active-chat {
     height: 60vh;
 }
 
-.chat-holder::-webkit-scrollbar {
+/* The black panel. Its rounded corners clip whatever scrolls past them. */
+.chat-panel {
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 40px;
+    background-color: var(--background-color);
+    border: var(--hairline);
+    box-shadow: var(--halo);
+    box-sizing: border-box;
+    animation: panel-appear 0.4s ease-out;
+}
+
+/* The scrolling list of bubbles inside the panel. */
+.chat-scroll {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    /* messages soften at the panel's edges as they scroll past */
+    mask-image: linear-gradient(to bottom,
+        transparent 0,
+        black var(--panel-fade),
+        black calc(100% - var(--panel-fade)),
+        transparent 100%);
+}
+
+.chat-scroll::-webkit-scrollbar {
     display: none;
+}
+
+@keyframes panel-appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 .invisibleScrollElement {

@@ -48,13 +48,19 @@ function App() {
 
     return <>
         <div className='main'>
-            <div ref={chatHolderRef} onScroll={handleScroll} className={`chat-holder ${chats.length > 0 ? 'active-chat' : ''}`}>
-                {
-                    chats.map((chat, index) => {
-                        return <ChatItem bundles={chat.content} key={index} role={chat.role} show_loading_animation={index == chats.length - 1 && pendingChat == true} />
-                    })
+            <div className={`chat-area ${chats.length > 0 ? 'active-chat' : ''}`}>
+                {chats.length > 0 &&
+                    <div className='chat-panel'>
+                        <div ref={chatHolderRef} onScroll={handleScroll} className='chat-scroll'>
+                            {
+                                chats.map((chat, index) => {
+                                    return <ChatItem bundles={chat.content} key={index} role={chat.role} show_loading_animation={index == chats.length - 1 && pendingChat == true} />
+                                })
+                            }
+                            <div className='invisibleScrollElement' />
+                        </div>
+                    </div>
                 }
-                <div className='invisibleScrollElement' />
             </div>
             <ChatBar generateResponse={generateResponse} />
         </div>
