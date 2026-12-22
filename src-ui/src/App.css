@@ -8,8 +8,8 @@
     --hairline: 1px solid rgba(255,255,255,0.09);
     /* the soft dark halo shared by the bar and the bubbles */
     --halo: 0px 0px 20px rgba(0,0,0,0.5);
-    /* the cards never reach higher than this below the top of the screen */
-    --panel-top-margin: 40px;
+    /* the cards and bar always stay at least this far from the top and bottom of the screen */
+    --screen-margin: 40px;
     /* the gap between the cards and the bar */
     --bar-gap: 16px;
     /* how far each older card peeks out above the one in front of it */
@@ -37,27 +37,30 @@
     left: 0px;
     animation: var(--no-glow);
     display: flex;
-    justify-content: flex-start;
+    /* the cards and bar are centered together as one group */
+    justify-content: center;
     align-items: center;
     flex-direction: column;
+    padding: var(--screen-margin) 0;
+    box-sizing: border-box;
 }
 
-/* The fixed-height region above the bar. The card stack sits at its bottom
-   and grows upward with the answer until it fills the region. */
+/* The area above the bar. It's as tall as the card stack, so the cards and bar
+   stay centered as a group; once that group would reach the screen margins,
+   this area stops growing (it may shrink) and the front card scrolls inside. */
 .chat-area {
     width: var(--chat-width);
-    height: 40vh;
-    padding-top: var(--panel-top-margin);
-    margin-bottom: var(--bar-gap);
-    box-sizing: border-box;
+    flex: 0 1 auto;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    transition: height 0.5s;
 }
 
+/* the gap above the bar only exists once there's a card, so the bar alone sits
+   exactly in the middle of the screen */
 .active-chat {
-    height: 60vh;
+    margin-bottom: var(--bar-gap);
 }
 
 @keyframes flow-glow {
